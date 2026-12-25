@@ -1,0 +1,27 @@
+# Publishes the version waiting on the "incoming" branch as a release. Installed copies of SxPoster then update to it.
+# To run it: Actions, "Publish update", Run workflow.
+name: Publish update
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: incoming
+      - name: Put the installer together and check that it is whole
+        run: |
+          cat parts/* > SxPoster-Setup.exe
+          test "$(openssl dgst -sha512 -binary SxPoster-Setup.exe | base64 -w0)" = "$(sed -n 's/^sha512: //p' latest.yml)"
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version: //p' latest.yml)
+          gh release create "v$version" SxPoster-Setup.exe SxPoster-Setup.exe.blockmap latest.yml --target main --title "SxPoster $version" --notes-file notes.md --latest
+          git push origin --delete incoming
