@@ -1,0 +1,12 @@
+version: 3.10.1
+files:
+  - url: SxPoster-Setup.exe
+    sha512: UUl//SH3gyY0ikeEPU3CpJWRpq3lOLDrGgCgKSAlsrZITPWDnsqMyJN1M/EvQNXcQ4cUIbIQ0+pI4t7l54fncQ==
+    size: 114132077
+path: SxPoster-Setup.exe
+sha512: UUl//SH3gyY0ikeEPU3CpJWRpq3lOLDrGgCgKSAlsrZITPWDnsqMyJN1M/EvQNXcQ4cUIbIQ0+pI4t7l54fncQ==
+releaseName: The right icon
+releaseNotes: |-
+  - Fixed: the SxPoster icon showed a few stray letters instead of the S with the green arrow, in the taskbar, on the desktop, next to the clock and on the phone. It is also sharper at small sizes.
+  - If you added SxPoster to your phone’s home screen, remove it there and add it again to get the right icon.
+releaseDate: '2026-12-26T18:01:54.730Z'
